@@ -285,6 +285,7 @@
     role="presentation"
     data-ad-slot
     data-eager
+    data-hdr="1"
     data-frame-id="google_ads_iframe_/7175/fdc.skimmer/article/masthead/default/standard_1"
   >
     <div class="ad-label">Advertisement</div>
@@ -438,7 +439,9 @@
       iframe.setAttribute("width", "160");
       iframe.setAttribute("height", "600");
       iframe.setAttribute("sandbox", SAFEFRAME_SANDBOX);
-      iframe.src = CREATIVE_URL;
+      iframe.src = slot.dataset.hdr === "1"
+        ? `${CREATIVE_URL}&hdr=1`
+        : CREATIVE_URL;
 
       clickLayer.className = "ad-click-layer";
       clickLayer.href = CLICK_URL;
